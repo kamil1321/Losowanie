@@ -116,7 +116,7 @@ public partial class MainPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert("B??d", $"Nie uda?o si? wczyta? pliku.\n{ex.Message}", "OK");
+            await DisplayAlert("B³¹d", $"Nie uda³o siê wczytaæ pliku.\n{ex.Message}", "OK");
         }
     }
 
@@ -128,7 +128,7 @@ public partial class MainPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert("B??d", $"Nie uda?o si? zapisa? pliku.\n{ex.Message}", "OK");
+            await DisplayAlert("B³¹d", $"Nie uda³o siê zapisaæ pliku.\n{ex.Message}", "OK");
         }
     }
 
@@ -137,13 +137,13 @@ public partial class MainPage : ContentPage
         string name = ((NewClassName ?? string.Empty).Trim()).ToUpper();
         if (name.Length == 0)
         {
-            await DisplayAlert("Uwaga", "Podaj nazw? klasy.", "OK");
+            await DisplayAlert("Uwaga", "Podaj nazwe klasy.", "OK");
             return;
         }
 
         if (Classes.Any(c => c.Name == name))
         {
-            await DisplayAlert("Uwaga", "Taka klasa ju? istnieje.", "OK");
+            await DisplayAlert("Uwaga", "Taka klasa ju¿ istnieje.", "OK");
             return;
         }
 
@@ -160,13 +160,13 @@ public partial class MainPage : ContentPage
     {
         if (SelectedClass is null)
         {
-            await DisplayAlert("Uwaga", "Najpierw wybierz klas?.", "OK");
+            await DisplayAlert("Uwaga", "Najpierw wybierz klase.", "OK");
             return;
         }
 
         SchoolClass classToDelete = SelectedClass;
 
-        bool ok = await DisplayAlert("Potwierd?", $"Usun?? klas? '{classToDelete.Name}' wraz z list? uczni?w?", "Usu?", "Anuluj");
+        bool ok = await DisplayAlert("PotwierdŸ", $"Usun¹æ klase '{classToDelete.Name}' wraz z lista uczniów?", "Usuñ", "Anuluj");
         if (!ok)
             return;
 
@@ -180,14 +180,14 @@ public partial class MainPage : ContentPage
     {
         if (SelectedClass is null)
         {
-            await DisplayAlert("Uwaga", "Najpierw wybierz klas?.", "OK");
+            await DisplayAlert("Uwaga", "Najpierw wybierz klasê.", "OK");
             return;
         }
 
         string student = (StudentNameInput ?? string.Empty).Trim();
         if (student.Length == 0)
         {
-            await DisplayAlert("Uwaga", "Podaj imi? i nazwisko ucznia.", "OK");
+            await DisplayAlert("Uwaga", "Podaj imie i nazwisko ucznia.", "OK");
             return;
         }
 
@@ -225,13 +225,13 @@ public partial class MainPage : ContentPage
     {
         if (SelectedClass is null)
         {
-            DisplayAlert("Uwaga", "Najpierw wybierz klas?.", "OK");
+            DisplayAlert("Uwaga", "Najpierw wybierz klase.", "OK");
             return;
         }
 
         if (Students.Count == 0)
         {
-            DisplayAlert("Uwaga", "Lista uczni?w jest pusta.", "OK");
+            DisplayAlert("Uwaga", "Lista uczniów jest pusta.", "OK");
             return;
         }
 
