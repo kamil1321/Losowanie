@@ -1,0 +1,16 @@
+# Dane aplikacji
+# Format: [Klasa] i kolejne linie uczniow
+
+[1A]
+jan w
+milosz c
+adrian g
+
+[2C]
+
+[4B]
+tomek f
+franek z
+
+[5F]
+

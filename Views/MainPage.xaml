@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SystemLosowaniaOsob.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="System losowania osoby do odpowiedzi">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="12">
+
+                <Border StyleClass="card">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Klasy" StyleClass="sectionTitle" />
+
+                        <Picker
+                            Title="Wybierz klase"
+                            ItemsSource="{Binding Classes}"
+                            ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding SelectedClass}"
+                            StyleClass="input" />
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Entry
+                                x:Name="NewClassEntry"
+                                Grid.Column="0"
+                                Placeholder="Np. 1A"
+                                Text="{Binding NewClassName}"
+                                StyleClass="input" />
+                            <Button
+                                Grid.Column="1"
+                                Text="Dodaj klase"
+                                StyleClass="btnPrimary"
+                                Clicked="OnAddClassClicked" />
+                        </Grid>
+
+                        <Button
+                            Text="Usun wybrana klase"
+                            StyleClass="btnDanger"
+                            Clicked="OnDeleteClassClicked" />
+
+                       
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border StyleClass="card">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Uczniowie" StyleClass="sectionTitle" />
+
+                        <CollectionView
+                            ItemsSource="{Binding Students}"
+                            SelectionMode="None"
+                            HeightRequest="240">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid ColumnDefinitions="*,Auto" StyleClass="listRow">
+                                        <Label Text="{Binding .}" VerticalOptions="Center" StyleClass="listText" />
+                                        <Button
+                                            Grid.Column="1"
+                                            Text="Usun"
+                                            StyleClass="smallButtonDanger"
+                                            Clicked="OnDeleteStudentClicked"
+                                            CommandParameter="{Binding .}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <Entry
+                                x:Name="StudentNameEntry"
+                                Grid.Column="0"
+                                Placeholder="Imie i nazwisko"
+                                Text="{Binding StudentNameInput}"
+                                StyleClass="input" />
+                            <Button
+                                Grid.Column="1"
+                                Text="Dodaj"
+                                StyleClass="btnPrimary"
+                                Clicked="OnAddStudentClicked" />
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border StyleClass="card">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Losowanie" StyleClass="sectionTitle" />
+                        <Button x:Name="drawButton" Text="Wylosuj osobe" Clicked="OnDrawClicked"/>
+                        <Label x:Name="DrawResult" Text="{Binding DrawResultText}" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
